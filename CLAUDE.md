@@ -132,6 +132,9 @@ src/components/
      content texture can be built at all
    - `DEFAULTS` typed to keep `paintSource` optional
    - the React wrapper hiding the DOM copy once the cipher is confirmed running
+   - `paintSource`, when supplied, always beats HTML-in-Canvas (core and
+     wrapper). Chrome 158 exposes the API without the origin trial, and the
+     native path painted a blank card there.
 
    Re-pulling the component from the registry drops all of this. Re-apply it.
 

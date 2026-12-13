@@ -545,7 +545,13 @@ export function createDecryptReveal(
 
   const sourceCtx = source.getContext("2d") as ElementImageContext | null;
   const paintable = source as PaintableCanvas;
+  // LOCAL ADDITION: a supplied painter always wins. Chrome 158 started
+  // exposing drawElementImage/requestPaint outside the origin trial, and the
+  // native path then painted nothing, leaving a blank card. The 2D painter is
+  // deterministic in every browser, so never gamble on the experimental API
+  // when we have one.
   const htmlInCanvas = Boolean(
+    typeof config.paintSource !== "function" &&
     sourceCtx &&
     typeof sourceCtx.drawElementImage === "function" &&
     typeof paintable.requestPaint === "function",
@@ -1130,7 +1136,9 @@ export function DecryptReveal({
     supportsHtmlInCanvas,
     () => false,
   );
-  const native = supported && !failed;
+  // LOCAL ADDITION: prefer paintSource over HTML-in-Canvas (see core).
+  const native =
+    supported && !failed && typeof options.paintSource !== "function";
   // LOCAL ADDITION: with a paintSource the cipher renders without
   // HTML-in-Canvas, so the DOM copy of the content has to get out of the way --
   // but stay in the tree, so the link is still clickable, focusable and
