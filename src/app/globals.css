@@ -71,12 +71,12 @@ a:focus-visible,
   -webkit-mask-image:
     linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
     linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent),
-    radial-gradient(closest-side, #000 95%, transparent 138%);
+    radial-gradient(closest-side, #000 85%, transparent 120%);
   -webkit-mask-composite: source-in, source-in;
   mask-image:
     linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
     linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent),
-    radial-gradient(closest-side, #000 95%, transparent 138%);
+    radial-gradient(closest-side, #000 85%, transparent 120%);
   mask-composite: intersect, intersect;
 }
 
