@@ -66,6 +66,9 @@ a:focus-visible,
   height: 125px;
   margin: 0 0 4px;
   user-select: none;
+  /* Feather the square edges into the page background. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
 }
 
 .intro {

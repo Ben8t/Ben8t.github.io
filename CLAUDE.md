@@ -19,7 +19,9 @@ answer is no. If something can be plain text instead of an asset, it should be.
 - TypeScript 5.8.3
 - **No CSS framework.** Plain CSS in `src/app/globals.css`.
 - **No web fonts** outside `/blog`. The OS monospace stack (`ui-monospace, SFMono-Regular, …`).
-- **No images.** The portrait is ASCII text in `src/app/portrait.ts`.
+- **One image.** The portrait is `public/portrait.png` (an ASCII-art render,
+  ~10 KB). Its square edges are feathered into the background with a CSS
+  radial-gradient `mask-image` on `.portrait`. No other images.
 - Runtime dependencies: `next`, `react`, `react-dom`, `posthog-js`. That is the
   whole list. `posthog-js` is the one deliberate exception to the weight rule.
 
@@ -92,10 +94,10 @@ src/app/
   blog/           /blog index, [slug] post pages, paper shader, blog.css
   global-error.tsx  error boundary, reports to PostHog
   globals.css     the entire stylesheet
-  portrait.ts     ASCII portrait as a template literal
   icon.png        four-point star favicon
   apple-icon.png
 src/content/blog/  post Markdown files
+public/portrait.png  the portrait (see Tech Stack)
 src/components/
   canvasui/DecryptReveal.tsx   vendored, see below
   rect-cache.ts                local fill-in for a missing canvasui dep
