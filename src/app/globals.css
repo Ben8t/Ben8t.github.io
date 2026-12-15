@@ -66,8 +66,12 @@ a:focus-visible,
   height: 125px;
   margin: 0 0 4px;
   user-select: none;
-  /* A clean rounded-square crop. A fade made the halftone look smudged. */
+  /* Rounded-square crop with a short soft edge that follows the same shape:
+     a blurred rounded rect as the mask. A wide fade made the halftone look
+     smudged, so keep the blur small. border-radius is the fallback. */
   border-radius: 22%;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='%23fff' filter='url(%23b)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='%23fff' filter='url(%23b)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 .intro {
