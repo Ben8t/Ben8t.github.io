@@ -8,6 +8,7 @@ const GAMES = [
   { name: "Peak Air", href: "https://peak-air.benventure.net" },
   { name: "Altitude Zero", href: "https://altitude-zero.benventure.net" },
   { name: "Dealer Breaker", href: "https://dealer-breaker.benventure.net" },
+  { name: "Balaski", href: "https://balaski.benventure.net" },
 ];
 
 export default function Games() {
