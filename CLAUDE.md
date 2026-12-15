@@ -14,7 +14,7 @@ answer is no. If something can be plain text instead of an asset, it should be.
 
 ## Tech Stack
 
-- Next.js 16.1.1, App Router, `output: 'export'`
+- Next.js 16.5.2, App Router, `output: 'export'`
 - React 19.1.0
 - TypeScript 5.8.3
 - **No CSS framework.** Plain CSS in `src/app/globals.css`.
