@@ -66,15 +66,18 @@ a:focus-visible,
   height: 125px;
   margin: 0 0 4px;
   user-select: none;
-  /* Feather the square edges into the page background. */
+  /* Feather the edges into the page background: a soft square fade on each
+     side, with a radial fade that rounds off the corners. */
   -webkit-mask-image:
     linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
-    linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  -webkit-mask-composite: source-in;
+    linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent),
+    radial-gradient(closest-side, #000 95%, transparent 138%);
+  -webkit-mask-composite: source-in, source-in;
   mask-image:
     linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
-    linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  mask-composite: intersect;
+    linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent),
+    radial-gradient(closest-side, #000 95%, transparent 138%);
+  mask-composite: intersect, intersect;
 }
 
 .intro {
