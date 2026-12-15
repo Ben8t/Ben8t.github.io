@@ -21,7 +21,8 @@ answer is no. If something can be plain text instead of an asset, it should be.
 - **No web fonts** outside `/blog`. The OS monospace stack (`ui-monospace, SFMono-Regular, …`).
 - **One image.** The portrait is `public/portrait.png` (an ASCII-art render,
   ~10 KB). Its square edges are feathered into the background with a CSS
-  radial-gradient `mask-image` on `.portrait`. No other images.
+  `mask-image` on `.portrait` (two linear gradients,
+  intersected, fading the outer 12% of each side). No other images.
 - Runtime dependencies: `next`, `react`, `react-dom`, `posthog-js`. That is the
   whole list. `posthog-js` is the one deliberate exception to the weight rule.
 
